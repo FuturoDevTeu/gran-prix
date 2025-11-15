@@ -1,0 +1,67 @@
+<div class="layout-container">
+
+    <app-sidebar></app-sidebar>
+
+    <div class="main-content-wrapper">
+
+        <header class="dashboard-header">
+
+            <div class="greeting-bar">
+                <div class="right-section">
+                    <div class="user-info">
+                        <span class="user-name">SENTRA | IA</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Cards principais -->
+            <div class="metric-cards-container">
+
+                <!-- Card 1: Atividades -->
+                <div class="metric-card atividades-card">
+                    <div class="card-content">
+                        <span class="card-title">ATIVIDADES</span>
+                        <span class="card-data">{{quantAtividades}}</span>
+                    </div>
+                    <div class="card-icon">📋</div>
+                </div>
+
+                <!-- Card 2: Equipes -->
+                <div class="metric-card equipes-card">
+                    <div class="card-content">
+                        <span class="card-title">EPIS CONFORMES</span>
+                        <span class="card-data">{{epis_conformes}}</span>
+                    </div>
+                    <div class="card-icon">👥</div>
+                </div>
+
+                <!-- Card 3: Alertas -->
+                <div class="metric-card alertas-card">
+                    <div class="card-content">
+                        <span class="card-title">EPIS NÂO CONFORMES</span>
+                        <span class="card-data">{{epis_nao_conformes}}</span>
+
+                    </div>
+                    <div class="card-icon">🚨</div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Gráficos -->
+        <section class="charts-container" *ngIf="isBrowser">
+            
+
+            <div class="chart-card">
+                <canvas 
+                    baseChart
+                    [data]="pieChartData"
+                    [options]="pieChartOptions"
+                    [type]="pieChartType">
+                </canvas>
+            </div>
+        </section>
+
+    </div>
+</div>

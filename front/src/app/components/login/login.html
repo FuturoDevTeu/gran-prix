@@ -1,0 +1,55 @@
+<div class="login-container d-flex align-items-center justify-content-center vh-100">
+  <div class="card shadow-lg border-0 login-card">
+    <div class="row g-0">
+
+      <!-- Lado esquerdo - Mensagem de boas-vindas -->
+      <div class="col-md-6 d-flex flex-column justify-content-center align-items-center p-5 left-side">
+        <h2 class="welcome-title">SEJA BEM-VINDO</h2>
+        <p class="welcome-sub">Sua equipe segura. Seu sistema inteligente.</p>
+      </div>
+
+      <!-- Lado direito - Login -->
+      <div class="col-md-6 bg-dark d-flex flex-column justify-content-center p-5 right-side">
+        <h4 class="text-center mb-4 text-warning fw-bold">USER LOGIN</h4>
+
+        <form>
+          <div class="form-group mb-3">
+            <input
+              type="text"
+              class="form-control form-control-lg rounded-pill"
+              placeholder="Username"
+              [(ngModel)]="usuario.login"
+              name="login"
+            />
+          </div>
+
+          <div class="form-group mb-3">
+            <input
+              type="password"
+              class="form-control form-control-lg rounded-pill"
+              placeholder="Password"
+              [(ngModel)]="usuario.senha"
+              name="senha"
+            />
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4 small text-light">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember" />
+              <label class="form-check-label" for="remember">Remember</label>
+            </div>
+            <a href="#" class="text-decoration-none text-warning">Forgot password?</a>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-login w-100 rounded-pill"
+            (click)="onLogin()"
+          >
+            LOGIN
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

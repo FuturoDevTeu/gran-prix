@@ -1,0 +1,149 @@
+<div class="forms-layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="forms-content">
+    <section class="activities-section">
+      <h2 class="section-title">Atividades</h2>
+      <p class="section-subtitle">
+        Aqui você pode gerenciar suas atividades e associar equipes de técnicos.
+      </p>
+
+      <div class="activities-grid">
+        <div class="activity-card" *ngFor="let atividade of atividades">
+          <div class="activity-header">
+            <h3 class="activity-title">{{ atividade.nome }}</h3>
+          </div>
+
+          <button class="cta-button" (click)="abrirModal(atividade)">
+            + Adicionar Funcionário
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- === MODAL === -->
+  <div *ngIf="mostrarModal" class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Adicionar Equipe</h3>
+        <button class="close-button" (click)="fecharModal()">✕</button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="confirmarCriacao()">
+        <!-- Nome do técnico -->
+        <label for="novoMembroNome">Nome do Técnico:</label>
+        <input
+          id="novoMembroNome"
+          type="text"
+          name="novoMembroNome"
+          placeholder="Digite o nome do técnico"
+          [(ngModel)]="novoFuncionario.nome"
+          required
+        />
+
+        <!-- Upload de fotos -->
+        <div class="foto-upload">
+          <label for="fotosFuncionario" class="foto-label">
+            📸 Adicionar Fotos (máx. 4):
+          </label>
+          <input
+            id="fotosFuncionario"
+            type="file"
+            accept="image/*"
+            [(ngModel)]="novoFuncionario.fotos"
+            multiple
+            (change)="adicionarFotos($event)"
+          />
+        </div>
+
+        <!-- Botão para adicionar técnico -->
+        <div class="add-funcionario">
+          <button
+            type="button"
+            class="btn-primary"
+            (click)="adicionarFuncionario()"
+          >
+            ➕ Adicionar Técnico
+          </button>
+        </div>
+
+        <!-- Lista de técnicos adicionados -->
+        <div class="selected-members" *ngIf="funcionarios.length">
+          <h4>📋 Técnicos adicionados</h4>
+          <div class="member-chip" *ngFor="let f of funcionarios; let i = index">
+            <span>{{ f.nome }}</span>
+            <small>({{ f.fotos.length }} fotos)</small>
+            <button type="button" (click)="removerFuncionario(i)">✕</button>
+          </div>
+        </div>
+
+        <!-- Ações finais -->
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" (click)="fecharModal()">
+            Cancelar
+          </button>
+          <button type="button" class="btn-primary" (click)="confirmarCriacao()">Analisar Equipe</button>
+        </div>
+      </form>
+      <div *ngIf="loading" class="spinner-overlay">
+        <div class="spinner"></div>
+        <p>Analisando equipe, aguarde...</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <div *ngIf="mostrarModalResultado" class="modal-backdrop">
+  <div class="modal-container">
+
+    <div class="modal-header">
+      <h3>Resultado da Análise da IA</h3>
+      <button class="close-button" (click)="mostrarModalResultado = false">✕</button>
+    </div>
+
+    <div class="resultado-formatado">
+
+      <h4>Status Geral: 
+        <span [ngClass]="resultadoIA.conformidade_geral === 'EM CONFORMIDADE' ? 'ok' : 'erro'">
+          {{ resultadoIA.conformidade_geral }}
+        </span>
+      </h4>
+
+      <div *ngFor="let r of resultadoIA.resultados" class="resultado-item">
+        <p>Status: 
+          <span [ngClass]="r.status === 'EM CONFORMIDADE' ? 'ok' : 'erro'">
+            {{ r.status }}
+          </span>
+        </p>
+        
+
+        <div *ngIf="r.faltando.length > 0">
+          <p><strong>Itens faltando:</strong></p>
+          <ul>
+            <li *ngFor="let item of r.faltando">
+              ⚠️ {{ item }}
+            </li>
+          </ul>
+        </div>
+
+        <div *ngIf="r.faltando.length === 0">
+          <p class="ok">✔ Nenhum item faltando</p>
+        </div>
+        <div>
+          <h3>Imagem analisada</h3>
+          <img [src]="'data:image/jpeg;base64,' + r.imagem" class="img-analisada">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" (click)="mostrarModalResultado = false">
+        Fechar
+      </button>
+    </div>
+
+  </div>
+</div>
+
